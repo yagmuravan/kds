@@ -72,6 +72,13 @@ div[data-testid="stTabs"] button[role="tab"] { font-weight: 600; }
 div[data-testid="stPlotlyChart"] { background: #fff; border: 1px solid #E6DECF; border-radius: 16px; padding: .4rem; }
 div[data-testid="stDataFrame"] { border-radius: 12px; }
 .stDownloadButton button, .stButton button { border-radius: 10px; font-weight: 600; }
+
+.footer { margin-top: 3rem; padding: 1.1rem 1.4rem; border-top: 1px solid #E6DECF; color: #6B7570;
+          font-size: .88rem; text-align: center; }
+.footer .f-title { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+                   margin-bottom: .25rem; }
+.footer .f-link { margin-top: .3rem; }
+.footer a { color: #1F6F5C; text-decoration: none; font-weight: 600; }
 </style>
 """
 
@@ -111,10 +118,33 @@ def page_header(title: str, subtitle: str) -> None:
     )
 
 
-def kpi(label: str, value: str, sub: str = "", tone: str = "accent") -> None:
+def kpi(label: str, value: str, sub: str = "", tone: str = "accent", small: bool = False) -> None:
+    size = " style='font-size:1.05rem;line-height:1.45'" if small else ""
     st.markdown(
         f"<div class='kpi {tone}'><div class='k-label'>{label}</div>"
-        f"<div class='k-value'>{value}</div><div class='k-sub'>{sub}</div></div>",
+        f"<div class='k-value'{size}>{value}</div><div class='k-sub'>{sub}</div></div>",
+        unsafe_allow_html=True,
+    )
+
+
+def leader_kpi(leader: str, wins: int, total: int, tone: str = "accent") -> None:
+    """Senaryolar arasında 1. sırada en çok yer alan ülke kartı."""
+    if wins == total:
+        label, sub = "Her senaryoda 1. sırada", f"{total} senaryonun tamamında 1. sıra"
+    else:
+        label, sub = "En çok 1. olan ülke", f"{total} senaryonun {wins}'inde 1. sırada"
+    kpi(label, leader, sub, tone)
+
+
+TEAM = ["Yağmur Avan", "Büşra Işıklı", "Hayrunnisa Kandaz", "Rahaf Gubran", "İclal Aca"]
+GITHUB_URL = "https://github.com/yagmuravan/kds"
+
+
+def footer() -> None:
+    names = " · ".join(TEAM)
+    st.markdown(
+        f"<div class='footer'><div class='f-title'>Proje ekibi</div><div>{names}</div>"
+        f"<div class='f-link'>Kodlar: <a href='{GITHUB_URL}' target='_blank'>{GITHUB_URL}</a></div></div>",
         unsafe_allow_html=True,
     )
 

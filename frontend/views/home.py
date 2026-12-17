@@ -20,7 +20,7 @@ def render() -> None:
     best = res.index[0]
     top_share = alloc["Share_Pct"].max()
     top3 = alloc.sort_values("Rank").head(3)
-    stable = sens["Rank_Range"].idxmin()
+    leader, wins, total = state.leader_summary(ctx.analysis)
 
     c1, c2, c3, c4 = st.columns(4)
     with c1:
@@ -35,12 +35,7 @@ def render() -> None:
             "gold",
         )
     with c4:
-        ui.kpi(
-            "En istikrarlı sıra",
-            stable,
-            f"{len(ctx.analysis['weights'])} senaryoda {int(sens.loc[stable, 'Rank_Range'])} basamak oynadı",
-            "accent",
-        )
+        ui.leader_kpi(leader, wins, total, "accent")
 
     names = ", ".join(top3.index)
     share3 = top3["Share_Pct"].sum()

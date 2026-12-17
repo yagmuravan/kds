@@ -68,6 +68,15 @@ def sidebar_controls() -> None:
         st.sidebar.slider("İlk kaç ülke?", 2, n, min(5, n), key="top_n")
 
 
+def leader_summary(analysis: dict) -> tuple[str, int, int]:
+    """En çok senaryoda 1. sırada olan ülke: (ülke, 1. olduğu senaryo sayısı, toplam senaryo)."""
+    sens = analysis["sensitivity"]
+    rank_cols = [f"{k}_Rank" for k in analysis["weights"]]
+    wins = (sens[rank_cols] == 1).sum(axis=1)
+    leader = wins.idxmax()
+    return leader, int(wins[leader]), len(rank_cols)
+
+
 def get_context() -> SimpleNamespace:
     """Aktif veri + hesaplanmış sonuçlar + kenar çubuğu seçimleri."""
     ds = st.session_state["dataset"]

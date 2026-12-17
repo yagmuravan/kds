@@ -39,7 +39,13 @@ def render() -> None:
     with c2:
         ui.kpi("Kriter", str(ds.matrix.shape[1]), "Fayda ve maliyet kriterleri", "warm")
     with c3:
-        ui.kpi("Veri kaynağı", "Comtrade", ds.source, "gold")
+        ui.kpi(
+            "Veri kaynağı",
+            "Comtrade, World Bank LPI, OECD, WITS/MacMap",
+            ds.source,
+            "gold",
+            small=True,
+        )
 
     ui.section("Kriter yönleri", "Fayda kriterinde büyük değer iyidir (Maks.), maliyet kriterinde küçük değer iyidir (Min.).")
     ui.direction_chips(ds.directions, ds.labels)

@@ -23,10 +23,10 @@ def _tab_scenarios(ctx) -> None:
     ranks = _ranks_frame(ctx)
 
     most_unstable = sens["Rank_Range"].idxmax()
-    most_stable = sens["Rank_Range"].idxmin()
+    leader, wins, total = state.leader_summary(ctx.analysis)
     c1, c2, c3 = st.columns(3)
     with c1:
-        ui.kpi("En istikrarlı ülke", most_stable, f"Sıra aralığı: {int(sens.loc[most_stable, 'Rank_Range'])}", "accent")
+        ui.leader_kpi(leader, wins, total, "accent")
     with c2:
         ui.kpi("En değişken ülke", most_unstable, f"Sıra aralığı: {int(sens.loc[most_unstable, 'Rank_Range'])}", "warm")
     with c3:

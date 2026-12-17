@@ -39,3 +39,4 @@ pages = [
 nav = st.navigation(pages)
 state.sidebar_controls()
 nav.run()
+components.footer()
